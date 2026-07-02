@@ -73,7 +73,7 @@ def _print_summary(result: AnalysisResult, out_dir: Path) -> None:
     d = facts.dependencies
     print(f"\nAnalyzed: {result.target}")
     print(f"Reports written to: {out_dir}\n")
-    for p in result.reported_files if hasattr(result, "reported_files") else result.reports:
+    for p in result.reports:
         print(f"  - {p.name}")
     print()
     print("Quick read:")

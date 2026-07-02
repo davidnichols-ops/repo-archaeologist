@@ -99,7 +99,7 @@ def _parse_pyproject(path: Path) -> List[Dependency]:
                 if name and name.lower() != "python":
                     deps.append(Dependency(name=_normalize_pypi_name(name), ecosystem="pypi", version_spec=spec))
     # Poetry-style table: [tool.poetry.dependencies] python = "...", foo = "^1.0"
-    poetry_match = re.search(r"\[tool\.poetry\.dependencies\](.*?)(\n\[|\Z)", text, re.DOTALL)
+    poetry_match = re.search(r"\[tool\.poetry\.dependencies\](.*?)(\n\[|\Z\s*)", text, re.DOTALL)
     if poetry_match:
         for line in poetry_match.group(1).splitlines():
             m = re.match(r'^([A-Za-z0-9_.-]+)\s*=\s*"?([^"\n]*)"?\s*$', line.strip())

@@ -138,6 +138,8 @@ def _scan_secrets(text: str, relpath: str) -> List[Finding]:
         findings.append(Finding("MEDIUM", "secret", "JWT token literal detected", relpath, line_of(m.start())))
     for m in _PRIVATE_KEY_RE.finditer(text):
         findings.append(Finding("CRITICAL", "secret", "Private key block detected", relpath, line_of(m.start())))
+    for m in _GITHUB_LEGACY_RE.finditer(text):
+        findings.append(Finding("LOW", "secret", "Possible 40-hex token (legacy GitHub SHA or token)", relpath, line_of(m.start())))
 
     # Variable-name + high-entropy value heuristic.
     for m in _SECRET_VAR_RE.finditer(text):
@@ -237,9 +239,10 @@ def _scan_deprecated_deps(root: Path) -> List[Finding]:
             data = json.loads(pkg.read_text(encoding="utf-8", errors="ignore"))
             for section in ("dependencies", "devDependencies", "peerDependencies"):
                 for name in (data.get(section, {}) or {}):
-                    if name.lower() in DEPRECATED_PACKAGES:
+                    normalized = name.lower().replace("_", "-")
+                    if normalized in DEPRECATED_PACKAGES:
                         findings.append(
-                            Finding("MEDIUM", "deprecated-package", f"`{name}`: {DEPRECATED_PACKAGES[name.lower()]}", "package.json", 0)
+                            Finding("MEDIUM", "deprecated-package", f"`{name}`: {DEPRECATED_PACKAGES[normalized]}", "package.json", 0)
                         )
         except (json.JSONDecodeError, OSError):
             pass

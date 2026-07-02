@@ -172,9 +172,9 @@ def _detect_entry_points(root: Path, source_files: List[Path]) -> List[str]:
             idx = text.find("[project.scripts]")
             if idx >= 0:
                 block = text[idx:]
-                end = block.find("\n[")
-                if end >= 0:
-                    block = block[:end]
+                boundary = re.search(r"\n\[|\Z\s*", block)
+                if boundary:
+                    block = block[:boundary.start()]
                 # lines like: name = "pkg.module:func"
                 for m in re.finditer(r'^[\w-]+\s*=\s*"([\w.]+)(?::[\w.]+)?"', block, re.MULTILINE):
                     module_path = m.group(1)

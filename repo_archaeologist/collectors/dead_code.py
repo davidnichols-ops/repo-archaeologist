@@ -109,6 +109,9 @@ def _resolve_js_spec(spec: str, rel_file: str) -> str:
         return ""
     base_dir = os.path.dirname(rel_file)
     target = os.path.normpath(os.path.join(base_dir, spec))
+    # reject paths that escape above the repo root
+    if target.startswith(".."):
+        return ""
     # try with extensions
     for ext in ("", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx"):
         cand = target + ext
