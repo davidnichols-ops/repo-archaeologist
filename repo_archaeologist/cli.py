@@ -121,6 +121,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="Skip the security scan (no SECURITY.md report).",
     )
 
+    sub.add_parser("mcp", help="Start the MCP server (JSON-RPC over stdio).")
+
     return parser
 
 
@@ -150,6 +152,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         finally:
             if tmp_to_clean:
                 shutil.rmtree(tmp_to_clean, ignore_errors=True)
+        return 0
+
+    if args.command == "mcp":
+        from repo_archaeologist.mcp_server import serve
+        serve()
         return 0
 
     parser.print_help()
