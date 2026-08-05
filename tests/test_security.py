@@ -55,6 +55,17 @@ def test_detects_eval_and_shell_true(tmp_path):
     assert any("shell=True" in f.message for f in report.findings)
 
 
+def test_model_eval_not_flagged_as_dangerous_call(tmp_path):
+    """Machine-learning style `model.eval()` is not a dynamic eval() call."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "net.py").write_text(
+        "import torch\n\nmodel.eval()\n", encoding="utf-8"
+    )
+    report = security_collector.collect(repo)
+    assert not any("eval" in f.message.lower() for f in report.findings)
+
+
 def test_detects_os_system(tmp_path):
     repo = tmp_path / "repo"
     repo.mkdir()
