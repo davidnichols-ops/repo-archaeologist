@@ -255,7 +255,7 @@ def _scan_deprecated_deps(root: Path) -> List[Finding]:
 # ---------------------------------------------------------------------------
 
 # Python
-_PY_EVAL_RE = re.compile(r"\beval\s*\(")
+_PY_EVAL_RE = re.compile(r"\b(?<!\.)eval\s*\(")
 _PY_EXEC_RE = re.compile(r"\bexec\s*\(")
 _PY_OS_SYSTEM_RE = re.compile(r"\bos\.system\s*\(")
 _PY_SUBPROCESS_SHELL_RE = re.compile(r"subprocess\.(?:run|call|Popen|check_output|check_call)\s*\([^)]*shell\s*=\s*True", re.DOTALL)
@@ -263,7 +263,7 @@ _PY_PICKLE_LOAD_RE = re.compile(r"\bpickle\.loads?\s*\(")
 _PY_MKTEMP_RE = re.compile(r"\b(?:os\.|tempfile\.)?mktemp\b\s*\(")
 
 # JavaScript
-_JS_EVAL_RE = re.compile(r"\beval\s*\(")
+_JS_EVAL_RE = re.compile(r"\b(?<!\.)eval\s*\(")
 _JS_CHILD_PROCESS_SHELL_RE = re.compile(r"child_process\.\w+\s*\([^)]*shell\s*:\s*true", re.DOTALL)
 _JS_EXEC_RE = re.compile(r"\bnew\s+Function\s*\(")
 
