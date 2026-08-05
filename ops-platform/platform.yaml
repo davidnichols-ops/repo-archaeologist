@@ -1,0 +1,6 @@
+repos:
+  trustcard:          ../../trustcard
+  repo-archaeologist: ..
+  mif_env_mapper:     ../../mif_env_mapper
+  cvconform:          ../../cvconform
+  elonwatch:          ../../elonwatch
